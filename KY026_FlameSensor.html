@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KY-026 Flame Sensor - Complete Guide</title>
+    <style>
+        .sensor-article {
+            max-width: 900px;
+            margin: 0 auto;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .sensor-article h1 {
+            color: #dc2626;
+            border-bottom: 3px solid #dc2626;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .sensor-article h2 {
+            color: #1e293b;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #f59e0b;
+            padding-left: 12px;
+        }
+        .sensor-article h3 {
+            color: #475569;
+            margin-top: 20px;
+        }
+        .info-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 5px solid #f59e0b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .info-box strong {
+            color: #92400e;
+            font-size: 1.1em;
+        }
+        .warning-box {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-left: 5px solid #dc2626;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .warning-box strong {
+            color: #991b1b;
+            font-size: 1.1em;
+        }
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .specs-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .specs-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .specs-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .specs-table tr:hover {
+            background-color: #f9fafb;
+        }
+        .specs-table tr:last-child td {
+            border-bottom: none;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 2px solid #0ea5e9;
+        }
+        .feature-card h4 {
+            color: #0c4a6e;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .feature-card p {
+            margin: 0;
+            color: #164e63;
+        }
+        .pin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .pin-table thead {
+            background: linear-gradient(135deg, #f59e0b 0%, #dc2626 100%);
+            color: white;
+        }
+        .pin-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .pin-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .pin-table code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #dc2626;
+            font-weight: bold;
+        }
+        .applications-list {
+            background: linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .applications-list h3 {
+            color: #4c1d95;
+            margin-top: 0;
+        }
+        .applications-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .applications-list li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #5b21b6;
+        }
+        .applications-list li:before {
+            content: "🔥";
+            position: absolute;
+            left: 0;
+            top: 8px;
+        }
+        .calibration-steps {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .calibration-steps h3 {
+            color: #065f46;
+            margin-top: 0;
+        }
+        .calibration-steps ol {
+            color: #047857;
+            padding-left: 20px;
+        }
+        .calibration-steps li {
+            padding: 5px 0;
+        }
+        code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #dc2626;
+        }
+        .highlight {
+            background: linear-gradient(120deg, #fef3c7 0%, #fde68a 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<article class="sensor-article">
+    
+    <h1>🔥 KY-026 Flame Sensor Module - Complete Technical Guide</h1>
+    
+    <p>
+        The <strong>KY-026 Flame Detection Sensor Module</strong> is an infrared-based sensor designed to detect the 
+        presence of fire or other heat sources. It uses a high-sensitivity infrared receiver to detect wavelengths 
+        in the range of <span class="highlight">760nm to 1100nm</span>, which corresponds to the infrared radiation 
+        emitted by flames. This makes it ideal for fire detection systems, safety applications, and robotics projects.
+    </p>
+
+    <div class="info-box">
+        <strong>💡 Key Feature:</strong> The KY-026 module provides both analog and digital outputs, making it 
+        versatile for different types of applications. The analog output allows you to measure flame intensity, 
+        while the digital output provides a simple on/off signal when a flame is detected.
+    </div>
+
+    <h2>📊 Technical Specifications</h2>
+    
+    <table class="specs-table">
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>Value/Range</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Operating Voltage</strong></td>
+                <td>3.3V - 5V DC</td>
+                <td>Compatible with both 3.3V and 5V microcontrollers</td>
+            </tr>
+            <tr>
+                <td><strong>Detection Wavelength</strong></td>
+                <td>760nm - 1100nm</td>
+                <td>Infrared spectrum (invisible to human eye)</td>
+            </tr>
+            <tr>
+                <td><strong>Detection Range</strong></td>
+                <td>80cm - 100cm</td>
+                <td>Optimal range; depends on flame intensity</td>
+            </tr>
+            <tr>
+                <td><strong>Detection Angle</strong></td>
+                <td>~60 degrees</td>
+                <td>Cone of detection</td>
+            </tr>
+            <tr>
+                <td><strong>Output Type</strong></td>
+                <td>Analog + Digital</td>
+                <td>Dual output for flexibility</td>
+            </tr>
+            <tr>
+                <td><strong>Digital Output</strong></td>
+                <td>LOW when flame detected</td>
+                <td>Active-low logic (0V = flame detected)</td>
+            </tr>
+            <tr>
+                <td><strong>Analog Output</strong></td>
+                <td>0V - VCC</td>
+                <td>Lower voltage = stronger flame</td>
+            </tr>
+            <tr>
+                <td><strong>Operating Current</strong></td>
+                <td>15mA (typical)</td>
+                <td>Low power consumption</td>
+            </tr>
+            <tr>
+                <td><strong>Dimensions</strong></td>
+                <td>32mm x 14mm</td>
+                <td>Compact form factor</td>
+            </tr>
+            <tr>
+                <td><strong>Module Weight</strong></td>
+                <td>~3g</td>
+                <td>Lightweight design</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>🔧 Module Features</h2>
+    
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h4>📡 Dual Output System</h4>
+            <p>Provides both analog (A0) for measuring intensity and digital (D0) for simple detection.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h4>⚙️ Adjustable Sensitivity</h4>
+            <p>Built-in potentiometer allows fine-tuning of detection threshold for digital output.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h4>🚨 LED Indicators</h4>
+            <p>Power LED (always on) and signal LED (lights when flame detected) for visual feedback.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h4>🔌 Easy Integration</h4>
+            <p>4-pin interface makes it simple to connect to Arduino, ESP32, Raspberry Pi, and other platforms.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h4>💪 High Sensitivity</h4>
+            <p>Capable of detecting flames from 80-100cm away, depending on flame size and intensity.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h4>⚡ Low Power</h4>
+            <p>Operates at only 15mA typical current draw, suitable for battery-powered applications.</p>
+        </div>
+    </div>
+
+    <h2>🔌 Pin Configuration</h2>
+    
+    <table class="pin-table">
+        <thead>
+            <tr>
+                <th>Pin Name</th>
+                <th>Description</th>
+                <th>Connection Example (ESP32)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>VCC</code></td>
+                <td>Power supply input (3.3V - 5V)</td>
+                <td>Connect to <code>3.3V</code> or <code>5V</code> pin</td>
+            </tr>
+            <tr>
+                <td><code>GND</code></td>
+                <td>Ground reference</td>
+                <td>Connect to <code>GND</code> pin</td>
+            </tr>
+            <tr>
+                <td><code>D0</code></td>
+                <td>Digital output (LOW when flame detected)</td>
+                <td>Connect to any digital GPIO (e.g., <code>GPIO32</code>)</td>
+            </tr>
+            <tr>
+                <td><code>A0</code></td>
+                <td>Analog output (varies with flame intensity)</td>
+                <td>Connect to ADC pin (e.g., <code>GPIO34</code> on ESP32)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="warning-box">
+        <strong>⚠️ Important for ESP32 Users:</strong> When using ESP32 with WiFi enabled, you must connect the 
+        analog output (A0) to an <strong>ADC1 pin</strong> (GPIO32-39), not an ADC2 pin. ADC2 channels are used 
+        internally by WiFi and cannot be used for analog reading when WiFi is active. Recommended pins: 
+        <code>GPIO34</code>, <code>GPIO35</code>, <code>GPIO36</code>, or <code>GPIO39</code>.
+    </div>
+
+    <h2>🔬 How It Works</h2>
+    
+    <p>
+        The KY-026 flame sensor operates based on the principle of <strong>infrared radiation detection</strong>. 
+        Here's the detailed working mechanism:
+    </p>
+
+    <h3>Detection Principle</h3>
+    <ol>
+        <li><strong>IR Emission:</strong> When materials burn, they emit infrared radiation in the 760-1100nm wavelength range.</li>
+        <li><strong>IR Reception:</strong> The sensor's photodiode is sensitive to this specific IR spectrum and converts the 
+            received radiation into an electrical signal.</li>
+        <li><strong>Signal Processing:</strong> The built-in comparator circuit processes this signal and generates:
+            <ul>
+                <li><strong>Analog Output (A0):</strong> A voltage proportional to IR intensity (inverse relationship - 
+                    lower voltage means stronger IR)</li>
+                <li><strong>Digital Output (D0):</strong> A binary signal (HIGH/LOW) based on the threshold set by the 
+                    potentiometer</li>
+            </ul>
+        </li>
+        <li><strong>Threshold Adjustment:</strong> The onboard potentiometer controls when D0 triggers, allowing customization 
+            for different environments.</li>
+    </ol>
+
+    <h3>Analog vs Digital Output</h3>
+    <p>
+        <strong>Analog Output (A0):</strong> Provides continuous voltage reading:
+    </p>
+    <ul>
+        <li>No flame detected: <code>~VCC</code> (high voltage, e.g., 3.3V or 5V)</li>
+        <li>Weak flame detected: <code>~2.5V - VCC</code></li>
+        <li>Moderate flame: <code>~1.0V - 2.5V</code></li>
+        <li>Strong flame: <code>~0V - 1.0V</code></li>
+    </ul>
+    
+    <p>
+        <strong>Digital Output (D0):</strong> Simple binary signal:
+    </p>
+    <ul>
+        <li><code>HIGH (VCC)</code> - No flame detected</li>
+        <li><code>LOW (0V)</code> - Flame detected (exceeds threshold)</li>
+    </ul>
+
+    <h2>🎯 Calibration Guide</h2>
+    
+    <div class="calibration-steps">
+        <h3>Step-by-Step Calibration Procedure</h3>
+        <ol>
+            <li><strong>Power Up:</strong> Connect the module to your microcontroller and power it on.</li>
+            <li><strong>Remove Heat Sources:</strong> Ensure there are no flames, hot surfaces, or direct sunlight near the sensor.</li>
+            <li><strong>Locate Potentiometer:</strong> Find the small blue/white potentiometer screw on the module.</li>
+            <li><strong>Adjust Threshold:</strong> 
+                <ul>
+                    <li>Turn the potentiometer clockwise (⭮) to <em>increase</em> sensitivity (lower threshold)</li>
+                    <li>Turn counter-clockwise (⭯) to <em>decrease</em> sensitivity (higher threshold)</li>
+                </ul>
+            </li>
+            <li><strong>Monitor LED:</strong> Watch the signal LED on the module:
+                <ul>
+                    <li>LED OFF = No detection</li>
+                    <li>LED ON = Flame/IR detected</li>
+                </ul>
+            </li>
+            <li><strong>Test Detection:</strong> Light a candle or lighter at 20-30cm distance.</li>
+            <li><strong>Fine-tune:</strong> Adjust until the LED reliably turns ON for flames and OFF in normal conditions.</li>
+            <li><strong>Verify:</strong> Test with different flame distances and intensities to ensure proper calibration.</li>
+        </ol>
+        
+        <p>
+            <strong>💡 Tip:</strong> Start with the potentiometer in the middle position, then adjust based on your 
+            specific environment. Remember that sunlight, halogen lamps, and hot surfaces can also trigger the sensor!
+        </p>
+    </div>
+
+    <h2>🚀 Applications</h2>
+    
+    <div class="applications-list">
+        <h3>Common Use Cases</h3>
+        <ul>
+            <li><strong>Fire Detection Systems</strong> - Early warning systems for homes, offices, and industrial facilities</li>
+            <li><strong>Fire-Fighting Robots</strong> - Autonomous robots that locate and approach fires</li>
+            <li><strong>Safety Alarms</strong> - Automatic alarm systems triggered by flame detection</li>
+            <li><strong>Industrial Monitoring</strong> - Monitoring furnaces, boilers, and combustion processes</li>
+            <li><strong>Smart Home Automation</strong> - Integration with IoT systems for fire safety</li>
+            <li><strong>Gas Leak Detection</strong> - Combined with gas sensors for comprehensive safety systems</li>
+            <li><strong>Candle/Lighter Detectors</strong> - Detecting open flames in controlled environments</li>
+            <li><strong>Educational Projects</strong> - Learning about sensors and embedded systems</li>
+            <li><strong>Flame-Seeking Vehicles</strong> - Robotics competitions and educational demonstrations</li>
+            <li><strong>Laboratory Safety</strong> - Monitoring Bunsen burners and other flame sources</li>
+        </ul>
+    </div>
+
+    <h2>⚠️ Limitations and Considerations</h2>
+    
+    <h3>Environmental Factors</h3>
+    <ul>
+        <li><strong>Sunlight Interference:</strong> Direct sunlight emits strong IR radiation and can cause false positives.</li>
+        <li><strong>Hot Surfaces:</strong> Objects above 300°C emit detectable IR and may trigger the sensor.</li>
+        <li><strong>Distance Limitation:</strong> Detection range decreases with smaller flames or increased distance.</li>
+        <li><strong>Angle Sensitivity:</strong> Flames outside the ~60° detection cone may not be detected.</li>
+        <li><strong>Ambient Temperature:</strong> Extreme temperatures may affect sensor accuracy and threshold.</li>
+    </ul>
+
+    <h3>Best Practices</h3>
+    <ul>
+        <li>Use <strong>both analog and digital outputs</strong> for more reliable detection</li>
+        <li>Implement <strong>software filtering</strong> to reduce false positives from IR noise</li>
+        <li>Position sensor to <strong>avoid direct sunlight</strong> when possible</li>
+        <li>Use <strong>multiple sensors</strong> for comprehensive area coverage</li>
+        <li>Combine with <strong>temperature sensors</strong> for advanced fire detection algorithms</li>
+        <li>Regular <strong>calibration</strong> ensures optimal performance in changing environments</li>
+        <li>Consider using a <strong>protective housing</strong> for outdoor or harsh environments</li>
+    </ul>
+
+    <h2>📝 Example Code Reference</h2>
+    
+    <p>
+        For a complete implementation example with ESP32, web interface, and advanced features, check out the 
+        <strong>ESP32 Flame Sensor Monitor</strong> project available on 
+        <a href="https://github.com/SimedruF/ESP32_FlameSensor" target="_blank">GitHub</a>.
+    </p>
+
+    <p>
+        The project includes:
+    </p>
+    <ul>
+        <li>Real-time analog and digital reading with averaging</li>
+        <li>Web-based monitoring with Chart.js visualization</li>
+        <li>WiFi configuration management</li>
+        <li>Alarm control system</li>
+        <li>FreeRTOS task implementation</li>
+        <li>Responsive web interface</li>
+    </ul>
+
+    <h2>🎓 Conclusion</h2>
+    
+    <p>
+        The <strong>KY-026 Flame Sensor Module</strong> is a versatile and reliable component for flame detection 
+        applications. Its dual output system, adjustable sensitivity, and compact design make it suitable for both 
+        hobbyist projects and professional applications. By understanding its principles of operation, properly 
+        calibrating the sensor, and implementing appropriate software filtering, you can create robust fire detection 
+        systems for a wide range of use cases.
+    </p>
+
+    <div class="info-box">
+        <strong>🔥 Pro Tip:</strong> For best results in real-world fire detection systems, combine the KY-026 with 
+        smoke detectors, temperature sensors, and CO detectors for a comprehensive multi-sensor safety system. This 
+        redundancy dramatically reduces false alarms while improving detection reliability.
+    </div>
+
+</article>
+
+</body>
+</html>
