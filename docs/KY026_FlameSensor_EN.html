@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KY-026 Flame Sensor - Technical Documentation</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #c0392b;
+            border-bottom: 3px solid #c0392b;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            font-size: 28pt;
+            text-align: center;
+        }
+        h2 {
+            color: #e74c3c;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 20pt;
+            border-left: 4px solid #e74c3c;
+            padding-left: 12px;
+        }
+        h3 {
+            color: #d35400;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 16pt;
+        }
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+            font-size: 11pt;
+        }
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+            font-size: 11pt;
+        }
+        .info-box {
+            background: #ecf0f1;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 10pt;
+        }
+        .spec-table th {
+            background: #34495e;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        .spec-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .spec-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .pin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 10pt;
+        }
+        .pin-table th {
+            background: #e74c3c;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        .pin-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 10pt;
+        }
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 9pt;
+            line-height: 1.5;
+            border: 1px solid #3e3e3e;
+        }
+        .code-header {
+            background: #252526;
+            color: #cccccc;
+            padding: 8px 15px;
+            border-bottom: 1px solid #3e3e3e;
+            font-size: 8.5pt;
+            font-weight: bold;
+        }
+        .code-content {
+            padding: 15px 0;
+            overflow-x: auto;
+        }
+        .code-line {
+            display: flex;
+            padding: 0 15px;
+        }
+        .code-line:hover {
+            background: #2a2d2e;
+        }
+        .line-number {
+            color: #858585;
+            text-align: right;
+            padding-right: 15px;
+            min-width: 35px;
+            user-select: none;
+            border-right: 1px solid #3e3e3e;
+            margin-right: 15px;
+        }
+        .line-content {
+            flex: 1;
+        }
+        .keyword { color: #569cd6; font-weight: bold; }
+        .function { color: #dcdcaa; }
+        .string { color: #ce9178; }
+        .comment { color: #6a9955; font-style: italic; }
+        .number { color: #b5cea8; }
+        .type { color: #4ec9b0; }
+        .preprocessor { color: #c586c0; }
+        .operator { color: #d4d4d4; }
+        .header-info {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 10pt;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 9pt;
+        }
+        .diagram {
+            text-align: center;
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .image-container {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .image-caption {
+            margin-top: 15px;
+            font-size: 10pt;
+            color: #555;
+            font-style: italic;
+        }
+        strong {
+            color: #2c3e50;
+        }
+        @media print {
+            body {
+                padding: 0;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-info">
+        <p><strong>Technical Documentation</strong></p>
+        <p>KY-026 Flame Sensor Module with ESP32 Integration</p>
+        <p>Version 1.0 | March 2026</p>
+    </div>
+
+    <h1>KY-026 Flame Sensor Module</h1>
+
+    <h2>1. Introduction</h2>
+    <p>
+        The KY-026 is a flame detection sensor module designed to detect infrared radiation emitted by fire sources. 
+        This module is widely used in fire alarm systems, industrial safety applications, and robotics projects. 
+        The sensor provides both analog and digital outputs, making it versatile for various detection scenarios.
+    </p>
+
+    <div class="info-box">
+        <strong>Key Features:</strong>
+        <ul style="margin-top: 10px;">
+            <li>Dual output modes: analog (A0) and digital (D0)</li>
+            <li>Detection wavelength: 760-1100 nm (infrared spectrum)</li>
+            <li>Adjustable sensitivity via onboard potentiometer</li>
+            <li>Detection angle: approximately 60 degrees</li>
+            <li>Low power consumption and compact design</li>
+        </ul>
+    </div>
+
+    <h2>2. Technical Specifications</h2>
+    <table class="spec-table">
+        <tr>
+            <th>Parameter</th>
+            <th>Specification</th>
+        </tr>
+        <tr>
+            <td><strong>Operating Voltage</strong></td>
+            <td>3.3V - 5V DC</td>
+        </tr>
+        <tr>
+            <td><strong>Detection Range</strong></td>
+            <td>20 cm - 100 cm (adjustable)</td>
+        </tr>
+        <tr>
+            <td><strong>Detection Wavelength</strong></td>
+            <td>760-1100 nm (infrared)</td>
+        </tr>
+        <tr>
+            <td><strong>Detection Angle</strong></td>
+            <td>~60°</td>
+        </tr>
+        <tr>
+            <td><strong>Response Time</strong></td>
+            <td>< 15 μs</td>
+        </tr>
+        <tr>
+            <td><strong>Operating Temperature</strong></td>
+            <td>-25°C to +85°C</td>
+        </tr>
+        <tr>
+            <td><strong>Digital Output</strong></td>
+            <td>LOW (0V) when flame detected, HIGH (VCC) otherwise</td>
+        </tr>
+        <tr>
+            <td><strong>Analog Output</strong></td>
+            <td>0V - VCC (proportional to IR intensity)</td>
+        </tr>
+        <tr>
+            <td><strong>Module Dimensions</strong></td>
+            <td>35mm × 15mm × 12mm</td>
+        </tr>
+    </table>
+
+    <h2>3. Operating Principle</h2>
+    
+    <h3>3.1 Infrared Detection</h3>
+    <p>
+        The KY-026 module uses an infrared phototransistor as its sensing element. Fire and flames emit 
+        significant energy in the infrared spectrum (particularly in the 760-1100 nm range). The sensor 
+        detects this IR radiation and converts it into an electrical signal.
+    </p>
+
+    <h3>3.2 Signal Processing</h3>
+    <p>
+        The module incorporates an LM393 comparator IC that processes the sensor signal and provides 
+        two types of outputs:
+    </p>
+    <ul>
+        <li><strong>Analog Output (A0):</strong> Provides a continuous voltage (0-VCC) proportional to the 
+            detected IR intensity. Higher IR intensity results in lower voltage output due to the phototransistor's 
+            characteristics.</li>
+        <li><strong>Digital Output (D0):</strong> A binary signal that goes LOW when the IR intensity exceeds 
+            the threshold set by the onboard potentiometer, and HIGH otherwise. An LED indicator on the module 
+            lights up when flame is detected.</li>
+    </ul>
+
+    <h3>3.3 Sensitivity Adjustment</h3>
+    <p>
+        The blue potentiometer on the module allows fine-tuning of the detection threshold for the digital output. 
+        Rotating clockwise increases sensitivity (longer detection range), while counter-clockwise rotation 
+        decreases it (shorter range). The analog output remains unaffected by this adjustment.
+    </p>
+
+    <div class="page-break"></div>
+
+    <h2>4. ESP32 Connection</h2>
+
+    <div class="image-container">
+        <img src="../img/ESP32_KY026_FlameSensor.png" alt="ESP32 KY-026 Flame Sensor Connection Diagram">
+        <div class="image-caption">Figure 1: ESP32 with KY-026 Flame Sensor - Connection Diagram</div>
+    </div>
+
+    <h3>4.1 Pin Configuration</h3>
+    <p>The KY-026 module has four pins that connect to the ESP32:</p>
+
+    <table class="pin-table">
+        <tr>
+            <th>KY-026 Pin</th>
+            <th>ESP32 Pin</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td><strong>VCC</strong></td>
+            <td>3.3V</td>
+            <td>Power supply (can use 3.3V or 5V; 3.3V recommended for ESP32)</td>
+        </tr>
+        <tr>
+            <td><strong>GND</strong></td>
+            <td>GND</td>
+            <td>Ground reference</td>
+        </tr>
+        <tr>
+            <td><strong>A0</strong></td>
+            <td>GPIO 34</td>
+            <td>Analog output (ADC1_CH6 - WiFi compatible)</td>
+        </tr>
+        <tr>
+            <td><strong>D0</strong></td>
+            <td>GPIO 32</td>
+            <td>Digital output (LOW = flame detected)</td>
+        </tr>
+    </table>
+
+    <div class="warning-box">
+        <strong>⚠ Important Notes:</strong>
+        <ul style="margin-top: 10px;">
+            <li>Use <strong>ADC1 pins only</strong> (GPIO 32-39) for analog reading when WiFi is enabled. ADC2 pins 
+                are not available when WiFi is active on ESP32.</li>
+            <li>GPIO 34-39 are input-only pins with no internal pull-up/pull-down resistors.</li>
+            <li>The ESP32 ADC has 12-bit resolution (0-4095) by default.</li>
+            <li>For stable readings, power the KY-026 from a regulated 3.3V source.</li>
+        </ul>
+    </div>
+
+    <h3>4.2 Wiring Diagram</h3>
+    <div class="diagram">
+        <pre style="font-family: monospace; text-align: left; display: inline-block;">
+    KY-026                    ESP32
+    ┌─────────┐          ┌──────────┐
+    │   VCC   ├──────────┤ 3.3V     │
+    │   GND   ├──────────┤ GND      │
+    │   A0    ├──────────┤ GPIO 34  │ (Analog input)
+    │   D0    ├──────────┤ GPIO 32  │ (Digital input)
+    └─────────┘          └──────────┘
+    
+    Additional Components:
+    - Alarm LED/Buzzer: GPIO 23
+    - Status LED: GPIO 18
+        </pre>
+    </div>
+
+    <h3>4.3 Sample Code</h3>
+    <div class="code-block">
+        <div class="code-header">main.cpp - KY-026 Flame Sensor Basic Example</div>
+        <div class="code-content">
+            <div class="code-line"><span class="line-number">1</span><span class="line-content"><span class="comment">// KY-026 Flame Sensor with ESP32</span></span></div>
+            <div class="code-line"><span class="line-number">2</span><span class="line-content"><span class="preprocessor">#define</span> FLAME_A0_PIN <span class="number">34</span>    <span class="comment">// Analog input</span></span></div>
+            <div class="code-line"><span class="line-number">3</span><span class="line-content"><span class="preprocessor">#define</span> FLAME_D0_PIN <span class="number">32</span>    <span class="comment">// Digital input</span></span></div>
+            <div class="code-line"><span class="line-number">4</span><span class="line-content"><span class="preprocessor">#define</span> ALARM_PIN <span class="number">23</span>       <span class="comment">// Alarm output</span></span></div>
+            <div class="code-line"><span class="line-number">5</span><span class="line-content"><span class="preprocessor">#define</span> LED_PIN <span class="number">18</span>         <span class="comment">// Status LED</span></span></div>
+            <div class="code-line"><span class="line-number">6</span><span class="line-content"></span></div>
+            <div class="code-line"><span class="line-number">7</span><span class="line-content"><span class="type">void</span> <span class="function">setup</span>() {</span></div>
+            <div class="code-line"><span class="line-number">8</span><span class="line-content">  Serial.<span class="function">begin</span>(<span class="number">115200</span>);</span></div>
+            <div class="code-line"><span class="line-number">9</span><span class="line-content">  </span></div>
+            <div class="code-line"><span class="line-number">10</span><span class="line-content">  <span class="comment">// Configure pins</span></span></div>
+            <div class="code-line"><span class="line-number">11</span><span class="line-content">  <span class="function">pinMode</span>(FLAME_D0_PIN, INPUT);</span></div>
+            <div class="code-line"><span class="line-number">12</span><span class="line-content">  <span class="function">pinMode</span>(ALARM_PIN, OUTPUT);</span></div>
+            <div class="code-line"><span class="line-number">13</span><span class="line-content">  <span class="function">pinMode</span>(LED_PIN, OUTPUT);</span></div>
+            <div class="code-line"><span class="line-number">14</span><span class="line-content">  </span></div>
+            <div class="code-line"><span class="line-number">15</span><span class="line-content">  <span class="comment">// ADC configuration (12-bit resolution)</span></span></div>
+            <div class="code-line"><span class="line-number">16</span><span class="line-content">  <span class="function">analogReadResolution</span>(<span class="number">12</span>);</span></div>
+            <div class="code-line"><span class="line-number">17</span><span class="line-content">  <span class="function">analogSetAttenuation</span>(ADC_11db);  <span class="comment">// Full range 0-3.3V</span></span></div>
+            <div class="code-line"><span class="line-number">18</span><span class="line-content">}</span></div>
+            <div class="code-line"><span class="line-number">19</span><span class="line-content"></span></div>
+            <div class="code-line"><span class="line-number">20</span><span class="line-content"><span class="type">void</span> <span class="function">loop</span>() {</span></div>
+            <div class="code-line"><span class="line-number">21</span><span class="line-content">  <span class="comment">// Read analog value (0-4095)</span></span></div>
+            <div class="code-line"><span class="line-number">22</span><span class="line-content">  <span class="type">int</span> analogValue <span class="operator">=</span> <span class="function">analogRead</span>(FLAME_A0_PIN);</span></div>
+            <div class="code-line"><span class="line-number">23</span><span class="line-content">  </span></div>
+            <div class="code-line"><span class="line-number">24</span><span class="line-content">  <span class="comment">// Read digital value (LOW = flame detected)</span></span></div>
+            <div class="code-line"><span class="line-number">25</span><span class="line-content">  <span class="type">bool</span> flameDetected <span class="operator">=</span> (<span class="function">digitalRead</span>(FLAME_D0_PIN) <span class="operator">==</span> LOW);</span></div>
+            <div class="code-line"><span class="line-number">26</span><span class="line-content">  </span></div>
+            <div class="code-line"><span class="line-number">27</span><span class="line-content">  <span class="comment">// Display readings</span></span></div>
+            <div class="code-line"><span class="line-number">28</span><span class="line-content">  Serial.<span class="function">print</span>(<span class="string">"Analog: "</span>);</span></div>
+            <div class="code-line"><span class="line-number">29</span><span class="line-content">  Serial.<span class="function">print</span>(analogValue);</span></div>
+            <div class="code-line"><span class="line-number">30</span><span class="line-content">  Serial.<span class="function">print</span>(<span class="string">" | Digital: "</span>);</span></div>
+            <div class="code-line"><span class="line-number">31</span><span class="line-content">  Serial.<span class="function">println</span>(flameDetected <span class="operator">?</span> <span class="string">"FLAME DETECTED"</span> <span class="operator">:</span> <span class="string">"No flame"</span>);</span></div>
+            <div class="code-line"><span class="line-number">32</span><span class="line-content">  </span></div>
+            <div class="code-line"><span class="line-number">33</span><span class="line-content">  <span class="comment">// Activate alarm if flame detected</span></span></div>
+            <div class="code-line"><span class="line-number">34</span><span class="line-content">  <span class="keyword">if</span> (flameDetected) {</span></div>
+            <div class="code-line"><span class="line-number">35</span><span class="line-content">    <span class="function">digitalWrite</span>(ALARM_PIN, HIGH);</span></div>
+            <div class="code-line"><span class="line-number">36</span><span class="line-content">    <span class="function">digitalWrite</span>(LED_PIN, HIGH);</span></div>
+            <div class="code-line"><span class="line-number">37</span><span class="line-content">  } <span class="keyword">else</span> {</span></div>
+            <div class="code-line"><span class="line-number">38</span><span class="line-content">    <span class="function">digitalWrite</span>(ALARM_PIN, LOW);</span></div>
+            <div class="code-line"><span class="line-number">39</span><span class="line-content">    <span class="function">digitalWrite</span>(LED_PIN, LOW);</span></div>
+            <div class="code-line"><span class="line-number">40</span><span class="line-content">  }</span></div>
+            <div class="code-line"><span class="line-number">41</span><span class="line-content">  </span></div>
+            <div class="code-line"><span class="line-number">42</span><span class="line-content">  <span class="function">delay</span>(<span class="number">200</span>);</span></div>
+            <div class="code-line"><span class="line-number">43</span><span class="line-content">}</span></div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>5. Typical Applications</h2>
+
+    <h3>5.1 Fire Alarm Systems</h3>
+    <p>
+        <strong>Description:</strong> The most common application is in automated fire detection and alarm systems. 
+        The sensor continuously monitors for flame presence and triggers an alarm when fire is detected.
+    </p>
+    <p>
+        <strong>Implementation:</strong> The digital output activates a buzzer, sends notifications via WiFi/IoT, 
+        or triggers emergency protocols. Multiple sensors can be networked for comprehensive coverage.
+    </p>
+
+    <h3>5.2 Industrial Safety Monitoring</h3>
+    <p>
+        <strong>Description:</strong> Used in manufacturing facilities, chemical plants, and warehouses to detect 
+        accidental fires or equipment malfunctions that produce flames.
+    </p>
+    <p>
+        <strong>Implementation:</strong> Integrated with SCADA systems, the analog output provides real-time 
+        flame intensity data for trend analysis and predictive maintenance.
+    </p>
+
+    <h3>5.3 Robot Fire-Fighting Competitions</h3>
+    <p>
+        <strong>Description:</strong> Popular in robotics competitions where autonomous robots must locate and 
+        extinguish candles or small fires.
+    </p>
+    <p>
+        <strong>Implementation:</strong> Multiple sensors positioned at different angles enable directional flame 
+        detection, allowing the robot to navigate toward the fire source.
+    </p>
+
+    <h3>5.4 Smart Home Automation</h3>
+    <p>
+        <strong>Description:</strong> Integration with home automation systems (Home Assistant, AWS IoT, etc.) 
+        for intelligent fire detection with remote monitoring and notifications.
+    </p>
+    <p>
+        <strong>Implementation:</strong> ESP32 provides WiFi connectivity for real-time alerts, data logging, 
+        and integration with other smart devices (automatic ventilation, sprinklers, etc.).
+    </p>
+
+    <h3>5.5 Gas Appliance Safety</h3>
+    <p>
+        <strong>Description:</strong> Monitors gas stoves, water heaters, and boilers to ensure proper flame 
+        operation and detect flame-out conditions.
+    </p>
+    <p>
+        <strong>Implementation:</strong> The sensor monitors flame presence continuously. If the flame 
+        extinguishes unexpectedly, the system can shut off the gas supply and trigger an alarm.
+    </p>
+
+    <h3>5.6 Laboratory Safety Systems</h3>
+    <p>
+        <strong>Description:</strong> Used in chemistry and research laboratories to detect Bunsen burner flames 
+        or accidental fires involving flammable chemicals.
+    </p>
+    <p>
+        <strong>Implementation:</strong> Provides early warning for fire hazards, activates exhaust systems, 
+        and alerts personnel to potential dangers.
+    </p>
+
+    <h2>6. Best Practices</h2>
+
+    <div class="info-box">
+        <strong>Calibration and Setup:</strong>
+        <ul style="margin-top: 10px;">
+            <li>Test the sensor with a lighter or candle to determine optimal sensitivity settings</li>
+            <li>Adjust the potentiometer to avoid false triggers from ambient light sources</li>
+            <li>Position the sensor with a clear line of sight to the monitored area</li>
+        </ul>
+    </div>
+
+    <div class="info-box">
+        <strong>Signal Processing:</strong>
+        <ul style="margin-top: 10px;">
+            <li>Implement averaging or filtering for the analog signal to reduce noise</li>
+            <li>Use debouncing for the digital output to prevent spurious triggers</li>
+            <li>Set appropriate thresholds based on your specific application requirements</li>
+        </ul>
+    </div>
+
+    <div class="warning-box">
+        <strong>Limitations:</strong>
+        <ul style="margin-top: 10px;">
+            <li>The sensor detects IR radiation, which can come from sources other than flames (sunlight, 
+                hot objects, incandescent bulbs)</li>
+            <li>Detection range and accuracy decrease with distance and obstacles</li>
+            <li>Not suitable as the sole fire detection method in critical safety applications</li>
+            <li>Response may vary with ambient temperature and humidity conditions</li>
+        </ul>
+    </div>
+
+    <h2>7. Troubleshooting</h2>
+
+    <table class="spec-table">
+        <tr>
+            <th>Problem</th>
+            <th>Possible Cause</th>
+            <th>Solution</th>
+        </tr>
+        <tr>
+            <td>No response to flame</td>
+            <td>Sensitivity too low</td>
+            <td>Adjust potentiometer clockwise</td>
+        </tr>
+        <tr>
+            <td>Constant false alarms</td>
+            <td>Sensitivity too high; ambient IR sources</td>
+            <td>Reduce sensitivity; shield from sunlight</td>
+        </tr>
+        <tr>
+            <td>Erratic analog readings</td>
+            <td>Poor power supply; noisy environment</td>
+            <td>Use decoupling capacitors; implement filtering</td>
+        </tr>
+        <tr>
+            <td>Inconsistent digital output</td>
+            <td>Threshold at boundary; vibration</td>
+            <td>Adjust potentiometer; secure mounting</td>
+        </tr>
+    </table>
+
+    <h2>8. Conclusion</h2>
+    <p>
+        The KY-026 flame sensor module offers a simple yet effective solution for flame detection in various 
+        applications. When paired with the ESP32 microcontroller, it becomes a powerful component in IoT-enabled 
+        fire safety systems. Understanding its operating principles, proper connection methods, and typical use 
+        cases ensures successful integration into your projects.
+    </p>
+
+    <div class="footer">
+        <p><strong>ESP32 Flame Sensor Monitor Project</strong></p>
+        <p>Technical Documentation © 2026</p>
+        <p>For more information and source code, visit: github.com/SimedruF/ESP32_FlameSensor</p>
+    </div>
+</body>
+</html>

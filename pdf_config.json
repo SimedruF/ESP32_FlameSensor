@@ -1,0 +1,41 @@
+{
+  "output_dir": "docs",
+  "pdf_options": {
+    "no_header": true,
+    "no_footer": false,
+    "margin_top": "10mm",
+    "margin_bottom": "10mm",
+    "margin_left": "10mm",
+    "margin_right": "10mm"
+  },
+  "documents": [
+    {
+      "name": "KY026_EN",
+      "description": "KY-026 English Documentation",
+      "html_files": [
+        "docs/KY026_FlameSensor_EN.html"
+      ],
+      "output_pdf": "docs/KY026_FlameSensor_EN.pdf",
+      "enabled": true
+    },
+    {
+      "name": "KY026_RO",
+      "description": "KY-026 Romanian Documentation",
+      "html_files": [
+        "docs/KY026_FlameSensor_RO.html"
+      ],
+      "output_pdf": "docs/KY026_FlameSensor_RO.pdf",
+      "enabled": true
+    },
+    {
+      "name": "KY026_Combined",
+      "description": "Combined English and Romanian Documentation",
+      "html_files": [
+        "docs/KY026_FlameSensor_EN.html",
+        "docs/KY026_FlameSensor_RO.html"
+      ],
+      "output_pdf": "docs/KY026_FlameSensor_Combined.pdf",
+      "enabled": true
+    }
+  ]
+}

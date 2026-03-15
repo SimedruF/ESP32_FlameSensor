@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senzor Flacără KY-026 - Documentație Tehnică</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #c0392b;
+            border-bottom: 3px solid #c0392b;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            font-size: 28pt;
+            text-align: center;
+        }
+        h2 {
+            color: #e74c3c;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 20pt;
+            border-left: 4px solid #e74c3c;
+            padding-left: 12px;
+        }
+        h3 {
+            color: #d35400;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 16pt;
+        }
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+            font-size: 11pt;
+        }
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 8px;
+            font-size: 11pt;
+        }
+        .info-box {
+            background: #ecf0f1;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 10pt;
+        }
+        .spec-table th {
+            background: #34495e;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        .spec-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .spec-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .pin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 10pt;
+        }
+        .pin-table th {
+            background: #e74c3c;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        .pin-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 10pt;
+        }
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 9pt;
+            line-height: 1.5;
+            border: 1px solid #3e3e3e;
+        }
+        .code-header {
+            background: #252526;
+            color: #cccccc;
+            padding: 8px 15px;
+            border-bottom: 1px solid #3e3e3e;
+            font-size: 8.5pt;
+            font-weight: bold;
+        }
+        .code-content {
+            padding: 15px 0;
+            overflow-x: auto;
+        }
+        .code-line {
+            display: flex;
+            padding: 0 15px;
+        }
+        .code-line:hover {
+            background: #2a2d2e;
+        }
+        .line-number {
+            color: #858585;
+            text-align: right;
+            padding-right: 15px;
+            min-width: 35px;
+            user-select: none;
+            border-right: 1px solid #3e3e3e;
+            margin-right: 15px;
+        }
+        .line-content {
+            flex: 1;
+        }
+        .keyword { color: #569cd6; font-weight: bold; }
+        .function { color: #dcdcaa; }
+        .string { color: #ce9178; }
+        .comment { color: #6a9955; font-style: italic; }
+        .number { color: #b5cea8; }
+        .type { color: #4ec9b0; }
+        .preprocessor { color: #c586c0; }
+        .operator { color: #d4d4d4; }
+        .header-info {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 10pt;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 9pt;
+        }
+        .diagram {
+            text-align: center;
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .image-container {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .image-caption {
+            margin-top: 15px;
+            font-size: 10pt;
+            color: #555;
+            font-style: italic;
+        }
+        strong {
+            color: #2c3e50;
+        }
+        @media print {
+            body {
+                padding: 0;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-info">
+        <p><strong>Documentație Tehnică</strong></p>
+        <p>Modul Senzor Flacără KY-026 cu Integrare ESP32</p>
+        <p>Versiunea 1.0 | Martie 2026</p>
+    </div>
+
+    <h1>Modul Senzor Flacără KY-026</h1>
+
+    <h2>1. Introducere</h2>
+    <p>
+        KY-026 este un modul senzor de detectare a flăcărilor conceput pentru a detecta radiația infraroșie emisă 
+        de sursele de foc. Acest modul este utilizat pe scară largă în sisteme de alarmă antiincendiu, aplicații 
+        de siguranță industrială și proiecte de robotică. Senzorul oferă atât ieșire analogică, cât și digitală, 
+        făcându-l versatil pentru diverse scenarii de detectare.
+    </p>
+
+    <div class="info-box">
+        <strong>Caracteristici principale:</strong>
+        <ul style="margin-top: 10px;">
+            <li>Moduri duale de ieșire: analogică (A0) și digitală (D0)</li>
+            <li>Lungime de undă de detectare: 760-1100 nm (spectru infraroșu)</li>
+            <li>Sensibilitate reglabilă prin potențiometru integrat</li>
+            <li>Unghi de detectare: aproximativ 60 de grade</li>
+            <li>Consum redus de energie și design compact</li>
+        </ul>
+    </div>
+
+    <h2>2. Specificații Tehnice</h2>
+    <table class="spec-table">
+        <tr>
+            <th>Parametru</th>
+            <th>Specificație</th>
+        </tr>
+        <tr>
+            <td><strong>Tensiune de Alimentare</strong></td>
+            <td>3.3V - 5V DC</td>
+        </tr>
+        <tr>
+            <td><strong>Rază de Detectare</strong></td>
+            <td>20 cm - 100 cm (reglabilă)</td>
+        </tr>
+        <tr>
+            <td><strong>Lungime de Undă</strong></td>
+            <td>760-1100 nm (infraroșu)</td>
+        </tr>
+        <tr>
+            <td><strong>Unghi de Detectare</strong></td>
+            <td>~60°</td>
+        </tr>
+        <tr>
+            <td><strong>Timp de Răspuns</strong></td>
+            <td>< 15 μs</td>
+        </tr>
+        <tr>
+            <td><strong>Temperatură de Funcționare</strong></td>
+            <td>-25°C până la +85°C</td>
+        </tr>
+        <tr>
+            <td><strong>Ieșire Digitală</strong></td>
+            <td>LOW (0V) când se detectează flacără, HIGH (VCC) în caz contrar</td>
+        </tr>
+        <tr>
+            <td><strong>Ieșire Analogică</strong></td>
+            <td>0V - VCC (proporțională cu intensitatea IR)</td>
+        </tr>
+        <tr>
+            <td><strong>Dimensiuni Modul</strong></td>
+            <td>35mm × 15mm × 12mm</td>
+        </tr>
+    </table>
+
+    <h2>3. Principiul de Funcționare</h2>
+    
+    <h3>3.1 Detectarea Infraroșie</h3>
+    <p>
+        Modulul KY-026 folosește un fototranzistor cu infraroșu ca element de senzorizare. Focul și flăcările emit 
+        energie semnificativă în spectrul infraroșu (în special în intervalul 760-1100 nm). Senzorul detectează această 
+        radiație IR și o convertește într-un semnal electric.
+    </p>
+
+    <h3>3.2 Procesarea Semnalului</h3>
+    <p>
+        Modulul încorporează un circuit integrat comparator LM393 care procesează semnalul senzorului și oferă 
+        două tipuri de ieșiri:
+    </p>
+    <ul>
+        <li><strong>Ieșire Analogică (A0):</strong> Furnizează o tensiune continuă (0-VCC) proporțională cu 
+            intensitatea IR detectată. O intensitate IR mai mare rezultă într-o tensiune de ieșire mai mică 
+            datorită caracteristicilor fototranzistorului.</li>
+        <li><strong>Ieșire Digitală (D0):</strong> Un semnal binar care devine LOW când intensitatea IR depășește 
+            pragul stabilit prin potențiometrul integrat, și HIGH în caz contrar. Un LED indicator pe modul 
+            se aprinde când se detectează flacără.</li>
+    </ul>
+
+    <h3>3.3 Reglarea Sensibilității</h3>
+    <p>
+        Potențiometrul albastru de pe modul permite reglarea fină a pragului de detectare pentru ieșirea digitală. 
+        Rotația în sensul acelor de ceasornic crește sensibilitatea (rază de detectare mai mare), în timp ce rotația 
+        în sens invers o scade (rază mai scurtă). Ieșirea analogică rămâne neafectată de această reglare.
+    </p>
+
+    <div class="page-break"></div>
+
+    <h2>4. Conectarea la ESP32</h2>
+
+    <div class="image-container">
+        <img src="../img/ESP32_KY026_FlameSensor.png" alt="Schema de Conectare ESP32 cu Senzor Flacără KY-026">
+        <div class="image-caption">Figura 1: ESP32 cu Senzor Flacără KY-026 - Schemă de Conectare</div>
+    </div>
+
+    <h3>4.1 Configurația Pinilor</h3>
+    <p>Modulul KY-026 are patru pini care se conectează la ESP32:</p>
+
+    <table class="pin-table">
+        <tr>
+            <th>Pin KY-026</th>
+            <th>Pin ESP32</th>
+            <th>Descriere</th>
+        </tr>
+        <tr>
+            <td><strong>VCC</strong></td>
+            <td>3.3V</td>
+            <td>Alimentare (se poate folosi 3.3V sau 5V; 3.3V recomandat pentru ESP32)</td>
+        </tr>
+        <tr>
+            <td><strong>GND</strong></td>
+            <td>GND</td>
+            <td>Masă de referință</td>
+        </tr>
+        <tr>
+            <td><strong>A0</strong></td>
+            <td>GPIO 34</td>
+            <td>Ieșire analogică (ADC1_CH6 - compatibil cu WiFi)</td>
+        </tr>
+        <tr>
+            <td><strong>D0</strong></td>
+            <td>GPIO 32</td>
+            <td>Ieșire digitală (LOW = flacără detectată)</td>
+        </tr>
+    </table>
+
+    <div class="warning-box">
+        <strong>⚠ Note importante:</strong>
+        <ul style="margin-top: 10px;">
+            <li>Folosiți <strong>doar pini ADC1</strong> (GPIO 32-39) pentru citirea analogică când WiFi este 
+                activat. Pinii ADC2 nu sunt disponibili când WiFi-ul este activ pe ESP32.</li>
+            <li>GPIO 34-39 sunt pini doar de intrare, fără rezistențe pull-up/pull-down interne.</li>
+            <li>ADC-ul ESP32 are rezoluție de 12 biți (0-4095) implicit.</li>
+            <li>Pentru citiri stabile, alimentați KY-026 de la o sursă reglată de 3.3V.</li>
+        </ul>
+    </div>
+
+    <h3>4.2 Schema de Conectare</h3>
+    <div class="diagram">
+        <pre style="font-family: monospace; text-align: left; display: inline-block;">
+    KY-026                    ESP32
+    ┌─────────┐          ┌──────────┐
+    │   VCC   ├──────────┤ 3.3V     │
+    │   GND   ├──────────┤ GND      │
+    │   A0    ├──────────┤ GPIO 34  │ (Intrare analogică)
+    │   D0    ├──────────┤ GPIO 32  │ (Intrare digitală)
+    └─────────┘          └──────────┘
+    
+    Componente Adiționale:
+    - LED/Buzzer Alarmă: GPIO 23
+    - LED Status: GPIO 18
+        </pre>
+    </div>
+
+    <h3>4.3 Exemplu de Cod</h3>
+    <div class="code-block">
+        <div class="code-header">main.cpp - Exemplu de Bază Senzor Flacără KY-026</div>
+        <div class="code-content">
+            <div class="code-line"><span class="line-number">1</span><span class="line-content"><span class="comment">// Senzor Flacără KY-026 cu ESP32</span></span></div>
+            <div class="code-line"><span class="line-number">2</span><span class="line-content"><span class="preprocessor">#define</span> FLAME_A0_PIN <span class="number">34</span>    <span class="comment">// Intrare analogică</span></span></div>
+            <div class="code-line"><span class="line-number">3</span><span class="line-content"><span class="preprocessor">#define</span> FLAME_D0_PIN <span class="number">32</span>    <span class="comment">// Intrare digitală</span></span></div>
+            <div class="code-line"><span class="line-number">4</span><span class="line-content"><span class="preprocessor">#define</span> ALARM_PIN <span class="number">23</span>       <span class="comment">// Ieșire alarmă</span></span></div>
+            <div class="code-line"><span class="line-number">5</span><span class="line-content"><span class="preprocessor">#define</span> LED_PIN <span class="number">18</span>         <span class="comment">// LED status</span></span></div>
+            <div class="code-line"><span class="line-number">6</span><span class="line-content"></span></div>
+            <div class="code-line"><span class="line-number">7</span><span class="line-content"><span class="type">void</span> <span class="function">setup</span>() {</span></div>
+            <div class="code-line"><span class="line-number">8</span><span class="line-content">  Serial.<span class="function">begin</span>(<span class="number">115200</span>);</span></div>
+            <div class="code-line"><span class="line-number">9</span><span class="line-content">  </span></div>
+            <div class="code-line"><span class="line-number">10</span><span class="line-content">  <span class="comment">// Configurare pini</span></span></div>
+            <div class="code-line"><span class="line-number">11</span><span class="line-content">  <span class="function">pinMode</span>(FLAME_D0_PIN, INPUT);</span></div>
+            <div class="code-line"><span class="line-number">12</span><span class="line-content">  <span class="function">pinMode</span>(ALARM_PIN, OUTPUT);</span></div>
+            <div class="code-line"><span class="line-number">13</span><span class="line-content">  <span class="function">pinMode</span>(LED_PIN, OUTPUT);</span></div>
+            <div class="code-line"><span class="line-number">14</span><span class="line-content">  </span></div>
+            <div class="code-line"><span class="line-number">15</span><span class="line-content">  <span class="comment">// Configurare ADC (rezoluție 12 biți)</span></span></div>
+            <div class="code-line"><span class="line-number">16</span><span class="line-content">  <span class="function">analogReadResolution</span>(<span class="number">12</span>);</span></div>
+            <div class="code-line"><span class="line-number">17</span><span class="line-content">  <span class="function">analogSetAttenuation</span>(ADC_11db);  <span class="comment">// Interval complet 0-3.3V</span></span></div>
+            <div class="code-line"><span class="line-number">18</span><span class="line-content">}</span></div>
+            <div class="code-line"><span class="line-number">19</span><span class="line-content"></span></div>
+            <div class="code-line"><span class="line-number">20</span><span class="line-content"><span class="type">void</span> <span class="function">loop</span>() {</span></div>
+            <div class="code-line"><span class="line-number">21</span><span class="line-content">  <span class="comment">// Citire valoare analogică (0-4095)</span></span></div>
+            <div class="code-line"><span class="line-number">22</span><span class="line-content">  <span class="type">int</span> valoareAnalogica <span class="operator">=</span> <span class="function">analogRead</span>(FLAME_A0_PIN);</span></div>
+            <div class="code-line"><span class="line-number">23</span><span class="line-content">  </span></div>
+            <div class="code-line"><span class="line-number">24</span><span class="line-content">  <span class="comment">// Citire valoare digitală (LOW = flacără detectată)</span></span></div>
+            <div class="code-line"><span class="line-number">25</span><span class="line-content">  <span class="type">bool</span> flacaraDetectata <span class="operator">=</span> (<span class="function">digitalRead</span>(FLAME_D0_PIN) <span class="operator">==</span> LOW);</span></div>
+            <div class="code-line"><span class="line-number">26</span><span class="line-content">  </span></div>
+            <div class="code-line"><span class="line-number">27</span><span class="line-content">  <span class="comment">// Afișare citiri</span></span></div>
+            <div class="code-line"><span class="line-number">28</span><span class="line-content">  Serial.<span class="function">print</span>(<span class="string">"Analog: "</span>);</span></div>
+            <div class="code-line"><span class="line-number">29</span><span class="line-content">  Serial.<span class="function">print</span>(valoareAnalogica);</span></div>
+            <div class="code-line"><span class="line-number">30</span><span class="line-content">  Serial.<span class="function">print</span>(<span class="string">" | Digital: "</span>);</span></div>
+            <div class="code-line"><span class="line-number">31</span><span class="line-content">  Serial.<span class="function">println</span>(flacaraDetectata <span class="operator">?</span> <span class="string">"FLACĂRĂ DETECTATĂ"</span> <span class="operator">:</span> <span class="string">"Fără flacără"</span>);</span></div>
+            <div class="code-line"><span class="line-number">32</span><span class="line-content">  </span></div>
+            <div class="code-line"><span class="line-number">33</span><span class="line-content">  <span class="comment">// Activare alarmă dacă se detectează flacără</span></span></div>
+            <div class="code-line"><span class="line-number">34</span><span class="line-content">  <span class="keyword">if</span> (flacaraDetectata) {</span></div>
+            <div class="code-line"><span class="line-number">35</span><span class="line-content">    <span class="function">digitalWrite</span>(ALARM_PIN, HIGH);</span></div>
+            <div class="code-line"><span class="line-number">36</span><span class="line-content">    <span class="function">digitalWrite</span>(LED_PIN, HIGH);</span></div>
+            <div class="code-line"><span class="line-number">37</span><span class="line-content">  } <span class="keyword">else</span> {</span></div>
+            <div class="code-line"><span class="line-number">38</span><span class="line-content">    <span class="function">digitalWrite</span>(ALARM_PIN, LOW);</span></div>
+            <div class="code-line"><span class="line-number">39</span><span class="line-content">    <span class="function">digitalWrite</span>(LED_PIN, LOW);</span></div>
+            <div class="code-line"><span class="line-number">40</span><span class="line-content">  }</span></div>
+            <div class="code-line"><span class="line-number">41</span><span class="line-content">  </span></div>
+            <div class="code-line"><span class="line-number">42</span><span class="line-content">  <span class="function">delay</span>(<span class="number">200</span>);</span></div>
+            <div class="code-line"><span class="line-number">43</span><span class="line-content">}</span></div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>5. Aplicații Tipice</h2>
+
+    <h3>5.1 Sisteme de Alarmă Antiincendiu</h3>
+    <p>
+        <strong>Descriere:</strong> Cea mai frecventă aplicație este în sisteme automate de detectare și alarmă 
+        antiincendiu. Senzorul monitorizează continuu prezența flăcărilor și declanșează o alarmă când se detectează foc.
+    </p>
+    <p>
+        <strong>Implementare:</strong> Ieșirea digitală activează un buzzer, trimite notificări prin WiFi/IoT, 
+        sau declanșează protocoale de urgență. Mulți senzori pot fi interconectați pentru acoperire cuprinzătoare.
+    </p>
+
+    <h3>5.2 Monitorizare Siguranță Industrială</h3>
+    <p>
+        <strong>Descriere:</strong> Utilizat în instalații de producție, fabrici chimice și depozite pentru a detecta 
+        incendii accidentale sau defecțiuni ale echipamentelor care produc flăcări.
+    </p>
+    <p>
+        <strong>Implementare:</strong> Integrat cu sisteme SCADA, ieșirea analogică furnizează date în timp real 
+        despre intensitatea flăcării pentru analiza tendințelor și întreținere predictivă.
+    </p>
+
+    <h3>5.3 Competiții de Robotică Stingere Incendii</h3>
+    <p>
+        <strong>Descriere:</strong> Popular în competițiile de robotică unde roboții autonomi trebuie să localizeze 
+        și să stingă lumânări sau incendii mici.
+    </p>
+    <p>
+        <strong>Implementare:</strong> Mulți senzori poziționați la unghiuri diferite permit detectarea direcțională 
+        a flăcării, permițând robotului să navigheze către sursa de foc.
+    </p>
+
+    <h3>5.4 Automatizare Casă Inteligentă</h3>
+    <p>
+        <strong>Descriere:</strong> Integrare cu sisteme de automatizare casnică (Home Assistant, AWS IoT, etc.) 
+        pentru detectarea inteligentă a incendiilor cu monitorizare la distanță și notificări.
+    </p>
+    <p>
+        <strong>Implementare:</strong> ESP32 oferă conectivitate WiFi pentru alerte în timp real, înregistrare de date 
+        și integrare cu alte dispozitive inteligente (ventilație automată, sprinklere, etc.).
+    </p>
+
+    <h3>5.5 Siguranța Aparatelor cu Gaz</h3>
+    <p>
+        <strong>Descriere:</strong> Monitorizează aragazele, încălzitoarele de apă și boilerele pentru a asigura 
+        funcționarea corectă a flăcării și detectarea stingerii acesteia.
+    </p>
+    <p>
+        <strong>Implementare:</strong> Senzorul monitorizează continuu prezența flăcării. Dacă flacăra se stinge 
+        neașteptat, sistemul poate închide alimentarea cu gaz și declanșa o alarmă.
+    </p>
+
+    <h3>5.6 Sisteme de Siguranță Laboratoare</h3>
+    <p>
+        <strong>Descriere:</strong> Utilizat în laboratoare de chimie și cercetare pentru a detecta flăcările de la 
+        arzătoare Bunsen sau incendii accidentale care implică substanțe chimice inflamabile.
+    </p>
+    <p>
+        <strong>Implementare:</strong> Oferă avertizare timpurie pentru pericole de incendiu, activează sisteme de 
+        evacuare și alertează personalul despre potențiale pericole.
+    </p>
+
+    <h2>6. Bune Practici</h2>
+
+    <div class="info-box">
+        <strong>Calibrare și Configurare:</strong>
+        <ul style="margin-top: 10px;">
+            <li>Testați senzorul cu o brichetă sau lumânare pentru a determina setările optime de sensibilitate</li>
+            <li>Reglați potențiometrul pentru a evita declanșări false de la surse de lumină ambientală</li>
+            <li>Poziționați senzorul cu o vizibilitate clară către zona monitorizată</li>
+        </ul>
+    </div>
+
+    <div class="info-box">
+        <strong>Procesarea Semnalului:</strong>
+        <ul style="margin-top: 10px;">
+            <li>Implementați mediere sau filtrare pentru semnalul analogic pentru a reduce zgomotul</li>
+            <li>Folosiți debouncing pentru ieșirea digitală pentru a preveni declanșări false</li>
+            <li>Stabiliți praguri adecvate bazate pe cerințele specifice aplicației dumneavoastră</li>
+        </ul>
+    </div>
+
+    <div class="warning-box">
+        <strong>Limitări:</strong>
+        <ul style="margin-top: 10px;">
+            <li>Senzorul detectează radiația IR, care poate proveni și din alte surse decât flăcările (lumina soarelui, 
+                obiecte fierbinți, becuri incandescente)</li>
+            <li>Raza și acuratețea detectării scad cu distanța și obstacolele</li>
+            <li>Nu este potrivit ca singură metodă de detectare a incendiilor în aplicații critice de siguranță</li>
+            <li>Răspunsul poate varia în funcție de temperatura și umiditatea ambientală</li>
+        </ul>
+    </div>
+
+    <h2>7. Depanare</h2>
+
+    <table class="spec-table">
+        <tr>
+            <th>Problemă</th>
+            <th>Cauză Posibilă</th>
+            <th>Soluție</th>
+        </tr>
+        <tr>
+            <td>Fără răspuns la flacără</td>
+            <td>Sensibilitate prea scăzută</td>
+            <td>Reglați potențiometrul în sensul acelor de ceasornic</td>
+        </tr>
+        <tr>
+            <td>Alarme false constante</td>
+            <td>Sensibilitate prea mare; surse IR ambiental</td>
+            <td>Reduceți sensibilitatea; protejați de lumina soarelui</td>
+        </tr>
+        <tr>
+            <td>Citiri analogice erratice</td>
+            <td>Alimentare slabă; mediu zgomotos</td>
+            <td>Folosiți condensatori de decuplare; implementați filtrare</td>
+        </tr>
+        <tr>
+            <td>Ieșire digitală inconsistentă</td>
+            <td>Prag la limită; vibrații</td>
+            <td>Reglați potențiometrul; fixare stabilă</td>
+        </tr>
+    </table>
+
+    <h2>8. Concluzie</h2>
+    <p>
+        Modulul senzor de flacără KY-026 oferă o soluție simplă, dar eficientă pentru detectarea flăcărilor în diverse 
+        aplicații. Când este împerecheat cu microcontrolerul ESP32, devine o componentă puternică în sistemele de 
+        siguranță antiincendiu activate IoT. Înțelegerea principiilor sale de funcționare, metodelor corecte de conectare 
+        și cazurilor de utilizare tipice asigură integrarea cu succes în proiectele dumneavoastră.
+    </p>
+
+    <div class="footer">
+        <p><strong>Proiect Monitor Senzor Flacără ESP32</strong></p>
+        <p>Documentație Tehnică © 2026</p>
+        <p>Pentru mai multe informații și cod sursă, vizitați: github.com/SimedruF/ESP32_FlameSensor</p>
+    </div>
+</body>
+</html>
